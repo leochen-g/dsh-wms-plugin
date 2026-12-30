@@ -13,9 +13,9 @@
   ],
   "license": "MIT",
   "type": "module",
-  "main": "./plugin-src/host/index.mjs",
+  "main": "./lib/index.js",
   "exports": {
-    ".": "./plugin-src/host/index.mjs",
+    ".": "./lib/index.js",
     "./client": "./lib/client.js",
     "./package.json": "./package.json"
   },
@@ -50,16 +50,17 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "build:client": "node plugin-src/client/build.mjs",
-    "index": "node scripts/sync-index.mjs"
+    "index": "node scripts/sync-index.mjs",
+    "build": "node plugin-src/host/build.mjs && node plugin-src/client/build.mjs",
+    "build:host": "node plugin-src/host/build.mjs"
   },
   "engines": {
     "node": ">=22.19",
     "dsh": ">=0.2.0-rc.2"
   },
-  "dependencies": {
-    "mqtt": "^5.18.1"
-  },
+  "dependencies": {},
   "devDependencies": {
-    "esbuild": "0.25.9"
+    "esbuild": "0.25.9",
+    "mqtt": "^5.18.1"
   }
 }
