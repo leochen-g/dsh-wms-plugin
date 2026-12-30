@@ -70,6 +70,59 @@ test('WmsRuntime sends text as sendTopic payloads and splits long messages', asy
   }
 });
 
+test('WmsRuntime sends local image artifacts as type 3 base64 (never a local path)', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-wms-runtime-'));
+  try {
+    const state = await new WmsStateStore(join(dir, 'state.json')).load();
+    const fake = new FakeMqtt();
+    const runtime = new WmsRuntime({
+      config: {
+        name: 'jarvis', apiKey: 'key', apiBaseUrl: 'https://api.example.com',
+        maxMediaBytes: 1024, maxReconnectAttempts: 1, reconnectBaseDelayMs: 0,
+      },
+      harness: {},
+      state,
+      fetchImpl: fakeFetchImpl(),
+      mqttConnect: () => { queueMicrotask(() => fake.emit('connect')); return fake; },
+    });
+    await runtime.start();
+    const bytes = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
+    await runtime.sendImage({ chatId: 'jarvis/wxid_user' }, {
+      fileName: '/tmp/result.png', mediaType: 'image/png', bytes,
+    });
+    assert.deepEqual(fake.published[0].body, {
+      isGroup: false,
+      contactId: 'wxid_user',
+      messages: [{ type: 3, url: bytes.toString('base64') }],
+    });
+
+    await runtime.sendImage({ chatId: 'jarvis/group:room@1' }, {
+      fileName: 'result.png', mediaType: 'image/png', data: new Uint8Array(bytes),
+    });
+    assert.deepEqual(fake.published[1].body, {
+      isGroup: true,
+      groupId: 'room@1',
+      messages: [{ type: 3, url: bytes.toString('base64') }],
+    });
+
+    await assert.rejects(
+      runtime.sendImage({ chatId: 'wxid_user' }, { fileName: 'a.txt', mediaType: 'text/plain', bytes: Buffer.from('x') }),
+      (error) => error.code === 'artifact-provider-rejected',
+    );
+    await assert.rejects(
+      runtime.sendImage({ chatId: 'wxid_user' }, { fileName: 'a.png', mediaType: 'image/png', bytes: Buffer.alloc(0) }),
+      (error) => error.code === 'artifact-empty',
+    );
+    await assert.rejects(
+      runtime.sendImage({ chatId: 'wxid_user' }, { fileName: 'a.png', mediaType: 'image/png', bytes: Buffer.alloc(1025) }),
+      (error) => error.code === 'artifact-too-large',
+    );
+    await runtime.stop();
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
 test('WmsRuntime admits inbound messages and drops self echo / unaddressed group messages', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'dsh-wms-runtime-'));
   try {

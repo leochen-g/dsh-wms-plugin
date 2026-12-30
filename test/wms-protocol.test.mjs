@@ -12,7 +12,15 @@ import {
   splitAccount,
   prefixChatId,
 } from '../src/channels/wms/inbound.mjs';
-import { buildPayload, parseTarget, splitText, stripAccountPrefix, textMessage, imageMessage } from '../src/channels/wms/outbound.mjs';
+import {
+  buildPayload,
+  parseTarget,
+  splitText,
+  stripAccountPrefix,
+  textMessage,
+  imageMessage,
+  imageBase64Message,
+} from '../src/channels/wms/outbound.mjs';
 
 function baseMessage(overrides = {}) {
   return {
@@ -230,6 +238,10 @@ test('splitText splits long text within limit', () => {
   assert.equal(chunks.join(''), 'a'.repeat(25));
 });
 
+
+test('imageBase64Message builds a type 3 payload with the base64 payload in url', () => {
+  assert.deepEqual(imageBase64Message('iVBORw0KGgo='), { type: 3, url: 'iVBORw0KGgo=' });
+});
 
 test('stripAccountPrefix removes the current account prefix from reply targets', () => {
   assert.equal(stripAccountPrefix('jarvis/wxid_123', 'jarvis'), 'wxid_123');

@@ -2,11 +2,12 @@
  * 微秘书出站：chat_id → sendTopic payload。
  *
  * chat_id 约定：私聊 = wxid；群聊 = group:<roomid>，可加 |wxid_a,wxid_b 在发送时 @ 这些人。
- * 消息体 type：1=文字，2=图片 URL。
+ * 消息体 type：1=文字，2=图片 URL（公网 CDN 地址），3=图片 base64（本地图片由微秘书上传 CDN）。
  */
 
 export const WMS_TEXT_TYPE = 1;
 export const WMS_IMAGE_TYPE = 2;
+export const WMS_IMAGE_BASE64_TYPE = 3;
 
 export function stripTargetPrefix(value) {
   let target = String(value ?? '').trim();
@@ -44,6 +45,10 @@ export function textMessage(content) {
 
 export function imageMessage(url) {
   return { type: WMS_IMAGE_TYPE, url: String(url ?? '') };
+}
+
+export function imageBase64Message(data) {
+  return { type: WMS_IMAGE_BASE64_TYPE, url: String(data ?? '') };
 }
 
 export function buildPayload(chatId, messages) {

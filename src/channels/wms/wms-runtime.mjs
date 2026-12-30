@@ -2,7 +2,7 @@ import { fetchWmsMqttConfig } from './wms-api.mjs';
 import { WmsMqttClient } from './mqtt-client.mjs';
 import { WmsHarnessBridge, createWmsBridgeStatus } from './wms-bridge.mjs';
 import { parseInbound, admit, normalizeInbound } from './inbound.mjs';
-import { buildPayload, textMessage, splitText, stripAccountPrefix } from './outbound.mjs';
+import { buildPayload, textMessage, imageBase64Message, splitText, stripAccountPrefix } from './outbound.mjs';
 
 export function createWmsRuntimeStatus() {
   return {
@@ -29,6 +29,10 @@ class WmsBotClient {
 
   sendDelivery(target, block) {
     return this.#runtime.sendText(target, block?.text ?? '');
+  }
+
+  sendImage(target, file) {
+    return this.#runtime.sendImage(target, file);
   }
 
   sendTyping() {
@@ -183,18 +187,22 @@ export class WmsRuntime {
     return { deliveryOutcome: 'sent', providerMessageIds: [] };
   }
 
-  /** 向一个聊天目标发送文本（replyTarget 或 chatId 字符串）。 */
-  async sendText(target, text) {
-    const rawTarget = stripAccountPrefix(
+  #resolveChatId(target) {
+    const chatId = stripAccountPrefix(
       typeof target === 'string' ? target : target?.chatId ?? target?.to ?? '',
       this.#settings.name,
     );
-    const chatId = rawTarget;
     if (!chatId) {
       const error = new TypeError('WMS reply requires a chatId');
       error.code = 'invalid-target';
       throw error;
     }
+    return chatId;
+  }
+
+  /** 向一个聊天目标发送文本（replyTarget 或 chatId 字符串）。 */
+  async sendText(target, text) {
+    const chatId = this.#resolveChatId(target);
     const chunks = splitText(text, this.#settings.maxMessageChars);
     let result = { deliveryOutcome: 'sent', providerMessageIds: [] };
     for (const chunk of chunks) {
@@ -202,6 +210,39 @@ export class WmsRuntime {
       result = await this.#publish(chatId, buildPayload(chatId, [textMessage(chunk)]));
     }
     return result;
+  }
+
+  /**
+   * 发送图片。微秘书出站协议不接受本地文件路径：公网 URL 用 type=2，
+   * 本地图片字节转 base64 用 type=3，由微秘书侧上传 CDN 后发送。
+   */
+  async sendImage(target, file) {
+    const chatId = this.#resolveChatId(target);
+    const mediaType = String(file?.mediaType ?? '').toLowerCase();
+    if (mediaType && !mediaType.startsWith('image/')) {
+      const error = new Error('WMS image delivery requires an image file');
+      error.code = 'artifact-provider-rejected';
+      throw error;
+    }
+    const source = file?.bytes ?? file?.buffer ?? file?.data ?? file?.content;
+    let bytes;
+    if (Buffer.isBuffer(source)) bytes = source;
+    else if (ArrayBuffer.isView(source)) bytes = Buffer.from(source.buffer, source.byteOffset, source.byteLength);
+    else if (source instanceof ArrayBuffer) bytes = Buffer.from(source);
+    else bytes = null;
+    if (!bytes || bytes.length === 0) {
+      const error = new Error('WMS image delivery requires image bytes');
+      error.code = 'artifact-empty';
+      throw error;
+    }
+    if (Number.isFinite(this.#settings.maxMediaBytes)
+      && this.#settings.maxMediaBytes > 0
+      && bytes.length > this.#settings.maxMediaBytes) {
+      const error = new Error('WMS image exceeds the configured size limit');
+      error.code = 'artifact-too-large';
+      throw error;
+    }
+    return this.#publish(chatId, buildPayload(chatId, [imageBase64Message(bytes.toString('base64'))]));
   }
 
   /** 主动发送一条私聊消息（用于连接测试等）。 */
