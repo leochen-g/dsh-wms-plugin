@@ -311,7 +311,7 @@ export function apply(ctx) {
   const buildPanel = () => h(WmsSettingsPage, { rpcCall });
   ctx.effect(() => ctx.slots.inject('settings.section', () => ctx.slots.register({
     name: 'settings.section',
-    id: 'dsh-wms-agent',
+    id: 'dsh-wms-plugin',
     order: 22,
     label: () => '微秘书',
     inject: () => ({ rpcCall }),

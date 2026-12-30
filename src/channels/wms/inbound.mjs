@@ -159,7 +159,7 @@ export function createMediaLoader(url, {
   return async ({ signal, maxBytes: limit } = {}) => {
     const cap = Number.isFinite(limit) && limit > 0 ? Math.min(limit, maxBytes) : maxBytes;
     const response = await fetchImpl(url, {
-      headers: { 'User-Agent': 'dsh-wms-agent/0.1' },
+      headers: { 'User-Agent': 'dsh-wms-plugin/0.1' },
       ...(signal ? { signal } : {}),
     });
     if (!response?.ok) {

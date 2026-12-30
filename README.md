@@ -1,4 +1,4 @@
-# dsh-wms-agent
+# dsh-wms-plugin
 
 把 **微秘书（WMS Chat / wechat.aibotk.com）** 接入 **DeepSeek Harness（DSH）** 的渠道插件。
 
@@ -28,16 +28,16 @@
 2. **把插件安装到 DSH 的 profile**（以 `web` 为例）：
 
    ```bash
-   dsh plugin --profile web add /path/to/dsh-wms-agent
+   dsh plugin --profile web add /path/to/dsh-wms-plugin
    ```
 
    或在本机源码检出目录中：
 
    ```bash
-   node /home/leochen/project/deepseek-harness/apps/cli/lib/bin.js plugin --profile web add /home/leochen/project/agent-plugin/dsh-wms-agent
+   node /home/leochen/project/deepseek-harness/apps/cli/lib/bin.js plugin --profile web add /home/leochen/project/agent-plugin/dsh-wms-plugin
    ```
 
-   安装后确认 `~/.dsh/profiles/web/package.json` 的 `dsh.profile.bundles` 里出现 `dsh-wms-agent`。
+   安装后确认 `~/.dsh/profiles/web/package.json` 的 `dsh.profile.bundles` 里出现 `dsh-wms-plugin`。
 
 3. **启动 DSH Web**：
 
@@ -70,15 +70,15 @@
 
 ```bash
 # 安装到 web profile（以本地路径为例）
-dsh plugin --profile web add /home/leochen/project/agent-plugin/dsh-wms-agent
+dsh plugin --profile web add /home/leochen/project/agent-plugin/dsh-wms-plugin
 ```
 
 或者把本包发布/链接后，在 profile 的 `cordis.patch.yml` 里插入：
 
 ```yaml
 - insert:
-    - id: dsh-wms-agent
-      name: dsh-wms-agent
+    - id: dsh-wms-plugin
+      name: dsh-wms-plugin
       # 也可以在这里直接写 config（见下文“配置”）
 ```
 
@@ -103,7 +103,7 @@ npm run build:client   # 输出 lib/client.js
 配置来源按优先级合并：
 
 1. 环境变量（只作用于 `default` 账号）
-2. 插件 config（`cordis.patch.yml` 中 `dsh-wms-agent` 的 `config`，或 profile 配置）
+2. 插件 config（`cordis.patch.yml` 中 `dsh-wms-plugin` 的 `config`，或 profile 配置）
 3. DSH 数据目录下保存的 `config.json`（`bot.add` RPC 会写入这里）
 
 数据目录：`$DSH_HOME/integrations/dsh-wms/`（默认 `~/.dsh/integrations/dsh-wms/`），
@@ -113,8 +113,8 @@ npm run build:client   # 输出 lib/client.js
 
 ```yaml
 - insert:
-    - id: dsh-wms-agent
-      name: dsh-wms-agent
+    - id: dsh-wms-plugin
+      name: dsh-wms-plugin
       config:
         apiKey: "你的微秘书 API Key"        # 也可以不写，改用 WMS_CHAT_API_KEY
         apiBaseUrl: "https://api-bot.aibotk.com"
