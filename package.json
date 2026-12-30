@@ -1,6 +1,6 @@
 {
   "name": "dsh-wms-plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "把微秘书（WMS Chat）接入 DeepSeek Harness。WMS Chat channel plugin for DeepSeek Harness (DSH).",
   "keywords": [
     "deepseek-harness",
