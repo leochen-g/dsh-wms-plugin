@@ -27,6 +27,18 @@
       },
       "versions": [
         {
+          "version": "0.1.2",
+          "publishTimestamp": 1798610887,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/leochen-g/dsh-wms-plugin",
+            "commit": "839098b8cc83183c95ec8cf3ccdfc768c7407178"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-rc.2"
+          }
+        },
+        {
           "version": "0.1.1",
           "publishTimestamp": 1798610289,
           "source": {
