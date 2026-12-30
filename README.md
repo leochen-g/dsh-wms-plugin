@@ -25,16 +25,16 @@
 
 1. **准备微秘书 API Key**：在微秘书后台（wechat.aibotk.com）获取 API Key，并确认账号/机器人已开启。
 
-2. **把插件安装到 DSH 的 profile**（以 `web` 为例）：
+2. **把插件安装到 DSH 的 profile**（以 `web` 为例），任选一种方式：
 
    ```bash
-   dsh plugin --profile web add /path/to/dsh-wms-plugin
-   ```
+   # 方式一：直接从 GitHub 安装
+   dsh plugin --profile web add github:leochen-g/dsh-wms-plugin
 
-   或在本机源码检出目录中：
-
-   ```bash
-   node /home/leochen/project/deepseek-harness/apps/cli/lib/bin.js plugin --profile web add /home/leochen/project/agent-plugin/dsh-wms-plugin
+   # 方式二：克隆仓库后安装
+   git clone https://github.com/leochen-g/dsh-wms-plugin.git
+   cd dsh-wms-plugin
+   dsh plugin --profile web add .
    ```
 
    安装后确认 `~/.dsh/profiles/web/package.json` 的 `dsh.profile.bundles` 里出现 `dsh-wms-plugin`。
@@ -69,11 +69,15 @@
 ## 安装到 DSH
 
 ```bash
-# 安装到 web profile（以本地路径为例）
-dsh plugin --profile web add /home/leochen/project/agent-plugin/dsh-wms-plugin
+# 从 GitHub 安装到 web profile
+dsh plugin --profile web add github:leochen-g/dsh-wms-plugin
+
+# 或者克隆仓库后安装本地检出
+git clone https://github.com/leochen-g/dsh-wms-plugin.git
+dsh plugin --profile web add ./dsh-wms-plugin
 ```
 
-或者把本包发布/链接后，在 profile 的 `cordis.patch.yml` 里插入：
+也可以在 profile 的 `cordis.patch.yml` 里插入：
 
 ```yaml
 - insert:
@@ -199,14 +203,16 @@ npm test
 测试使用 `node --test`，覆盖配置拉取与校验、入站解析/准入/各类消息归一化、出站 payload、
 MQTT 连接/重连/过期回调丢弃，以及控制器与 RPC 处理。
 
-本地 DSH 冒烟（临时 profile）：
+本地 DSH 冒烟（使用临时 `DSH_HOME` 和临时 profile）：
 
 ```bash
 export DSH_HOME=/tmp/dsh-wms-test
-node /home/leochen/project/deepseek-harness/apps/cli/lib/bin.js --profile wmstest --from-default-profile web --dump-config
-node /home/leochen/project/deepseek-harness/apps/cli/lib/bin.js plugin --profile wmstest add .
-WMS_CHAT_API_KEY=... node /home/leochen/project/deepseek-harness/apps/cli/lib/bin.js --profile wmstest --no-open --port 0
+dsh --profile wmstest --from-default-profile web --dump-config
+dsh plugin --profile wmstest add .
+WMS_CHAT_API_KEY=... dsh --profile wmstest --no-open --port 0
 ```
+
+> 如果本机没有把 `dsh` 加入 PATH，请把上面的 `dsh` 替换为你自己的 DSH CLI 启动命令。
 
 ## 目录结构
 
