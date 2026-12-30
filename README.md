@@ -42,6 +42,14 @@ cd dsh-wms-plugin
 dsh plugin --profile web add .
 ```
 
+也可以在 DSH「插件」页开启实验性功能 **自定义插件索引**，在 Discover / 「索引源」中添加：
+
+```text
+https://raw.githubusercontent.com/leochen-g/dsh-wms-plugin/main/index.json
+```
+
+或 Git 仓库源 `git+https://github.com/leochen-g/dsh-wms-plugin.git`，然后在 Discover 中搜索「微秘书」直接安装。通过索引安装的 Git 版本在插件页会显示「有更新」，可以一键更新。
+
 安装后确认 `~/.dsh/profiles/web/package.json` 的 `dsh.profile.bundles` 里出现 `dsh-wms-plugin`。
 
 ### 3. 启动 DSH Web
