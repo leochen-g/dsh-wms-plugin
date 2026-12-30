@@ -21,6 +21,7 @@
   },
   "files": [
     "cordis.patch.yml",
+    "docs",
     "lib",
     "plugin-src",
     "src",

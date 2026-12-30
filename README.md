@@ -82,6 +82,16 @@ dsh plugin --profile web add /home/leochen/project/agent-plugin/dsh-wms-plugin
       # 也可以在这里直接写 config（见下文“配置”）
 ```
 
+## 界面截图
+
+设置页中的「微秘书」账号管理：
+
+![微秘书设置页](docs/screenshots/wms-settings.png)
+
+添加 / 更新微秘书账号：
+
+![添加微秘书账号](docs/screenshots/wms-settings-add.png)
+
 ## 设置界面
 
 插件自带 DSH Web 设置页（`dsh.client` + `lib/client.js`）：打开 DSH 的「设置」，左侧会出现
