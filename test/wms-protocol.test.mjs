@@ -12,7 +12,7 @@ import {
   splitAccount,
   prefixChatId,
 } from '../src/channels/wms/inbound.mjs';
-import { buildPayload, parseTarget, splitText, textMessage, imageMessage } from '../src/channels/wms/outbound.mjs';
+import { buildPayload, parseTarget, splitText, stripAccountPrefix, textMessage, imageMessage } from '../src/channels/wms/outbound.mjs';
 
 function baseMessage(overrides = {}) {
   return {
@@ -228,4 +228,14 @@ test('splitText splits long text within limit', () => {
   assert.ok(chunks.length >= 3);
   assert.ok(chunks.every((chunk) => chunk.length <= 10));
   assert.equal(chunks.join(''), 'a'.repeat(25));
+});
+
+
+test('stripAccountPrefix removes the current account prefix from reply targets', () => {
+  assert.equal(stripAccountPrefix('jarvis/wxid_123', 'jarvis'), 'wxid_123');
+  assert.equal(stripAccountPrefix('jarvis/group:room@1', 'jarvis'), 'group:room@1');
+  assert.equal(stripAccountPrefix('other/wxid_123', 'jarvis'), 'other/wxid_123');
+  assert.equal(stripAccountPrefix('wxid_123', 'jarvis'), 'wxid_123');
+  assert.equal(stripAccountPrefix('jarvis/wxid_123', 'default'), 'jarvis/wxid_123');
+  assert.equal(stripAccountPrefix('wms_chat:jarvis/wxid_123', 'jarvis'), 'wxid_123');
 });

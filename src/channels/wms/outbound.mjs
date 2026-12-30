@@ -14,6 +14,15 @@ export function stripTargetPrefix(value) {
   return target;
 }
 
+/** 内部会话 id 对非 default 账号会带 `<account>/` 前缀；发送到微秘书前需要剥离当前账号前缀。 */
+export function stripAccountPrefix(value, account) {
+  let target = stripTargetPrefix(value);
+  if (account && account !== 'default' && target.startsWith(`${account}/`)) {
+    target = target.slice(account.length + 1);
+  }
+  return target;
+}
+
 export function parseTarget(chatId) {
   const target = stripTargetPrefix(chatId);
   if (target.startsWith('group:')) {

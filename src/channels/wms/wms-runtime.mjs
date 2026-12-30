@@ -2,7 +2,7 @@ import { fetchWmsMqttConfig } from './wms-api.mjs';
 import { WmsMqttClient } from './mqtt-client.mjs';
 import { WmsHarnessBridge, createWmsBridgeStatus } from './wms-bridge.mjs';
 import { parseInbound, admit, normalizeInbound } from './inbound.mjs';
-import { buildPayload, textMessage, splitText, stripTargetPrefix } from './outbound.mjs';
+import { buildPayload, textMessage, splitText, stripAccountPrefix } from './outbound.mjs';
 
 export function createWmsRuntimeStatus() {
   return {
@@ -185,7 +185,11 @@ export class WmsRuntime {
 
   /** 向一个聊天目标发送文本（replyTarget 或 chatId 字符串）。 */
   async sendText(target, text) {
-    const chatId = stripTargetPrefix(typeof target === 'string' ? target : target?.chatId ?? target?.to ?? '');
+    const rawTarget = stripAccountPrefix(
+      typeof target === 'string' ? target : target?.chatId ?? target?.to ?? '',
+      this.#settings.name,
+    );
+    const chatId = rawTarget;
     if (!chatId) {
       const error = new TypeError('WMS reply requires a chatId');
       error.code = 'invalid-target';

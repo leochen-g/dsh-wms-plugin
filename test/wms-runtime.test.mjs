@@ -242,3 +242,30 @@ test('WMS RPC handler validates payloads and wraps results', async () => {
   aborted.abort();
   assert.equal((await handler('connection.status', {}, aborted.signal)).error.code, 'cancelled');
 });
+
+
+test('WmsRuntime strips the account prefix from reply targets before publishing', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-wms-runtime-'));
+  try {
+    const state = await new WmsStateStore(join(dir, 'state.json')).load();
+    const fake = new FakeMqtt();
+    const runtime = new WmsRuntime({
+      config: {
+        name: 'jarvis', apiKey: 'key', apiBaseUrl: 'https://api.example.com',
+        maxReconnectAttempts: 1, reconnectBaseDelayMs: 0,
+      },
+      harness: {},
+      state,
+      fetchImpl: fakeFetchImpl(),
+      mqttConnect: () => { queueMicrotask(() => fake.emit('connect')); return fake; },
+    });
+    await runtime.start();
+    await runtime.sendText({ chatId: 'jarvis/wxid_123' }, 'hi');
+    assert.equal(fake.published[0].body.contactId, 'wxid_123');
+    await runtime.sendText({ chatId: 'jarvis/group:room@1' }, 'hi');
+    assert.equal(fake.published[1].body.groupId, 'room@1');
+    await runtime.stop();
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
