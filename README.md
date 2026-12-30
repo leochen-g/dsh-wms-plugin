@@ -86,7 +86,6 @@ WMS_CHAT_API_KEY="你的 API Key" dsh web
 | --- | --- |
 | 账号名 | 默认 `default`，只能包含字母、数字、`_`、`-` |
 | 微秘书 API Key | 必填 |
-| 接口地址 | 可选，默认 `https://api-bot.aibotk.com` |
 | 私聊白名单 | wxid 列表，逗号分隔，`*` 表示全部；留空表示不限制 |
 | 群策略 | `open`（所有群）、`allowlist`（仅白名单群）、`disabled`（禁用群聊） |
 | 群白名单 | 群策略为 `allowlist` 时生效 |
@@ -100,7 +99,6 @@ WMS_CHAT_API_KEY="你的 API Key" dsh web
       name: dsh-wms-plugin
       config:
         apiKey: "你的微秘书 API Key"
-        apiBaseUrl: "https://api-bot.aibotk.com"
         allowedUsers: ["wxid_xxx"]
         groupPolicy: open
         groups: []
@@ -116,7 +114,6 @@ WMS_CHAT_API_KEY="你的 API Key" dsh web
 | 变量 | 说明 |
 | --- | --- |
 | `WMS_CHAT_API_KEY` | 微秘书 API Key |
-| `WMS_CHAT_API_BASE_URL` | 接口地址 |
 | `WMS_CHAT_ALLOWED_USERS` | 私聊/群发送者白名单（逗号分隔） |
 | `WMS_CHAT_GROUP_POLICY` | `open` / `allowlist` / `disabled` |
 | `WMS_CHAT_GROUPS` | 群白名单 |
@@ -124,6 +121,6 @@ WMS_CHAT_API_KEY="你的 API Key" dsh web
 
 ## 问题排查
 
-- 设置页显示「未连接」或「异常」：检查 API Key 是否正确、网络是否可访问微秘书服务，然后点击「重新连接」
+- 设置页显示「未连接」或「异常」：检查 API Key 是否正确、网络是否正常，然后点击「重新连接」
 - 群里不回复：检查群策略是否为 `disabled`、群是否在 `allowlist` 白名单中，以及是否开启了「需要 @机器人」
 - 更新插件后如果没有生效：重启 DSH，或在设置页点击「重新连接」

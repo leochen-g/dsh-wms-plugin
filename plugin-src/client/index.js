@@ -116,7 +116,7 @@ function AccountCard({ bot, busy, onReconnect, onDelete }) {
         h('span', { style: styles.dot(stateColor(bot)) }),
         stateLabel(bot))),
     h('div', { style: styles.muted },
-      `API Key：${bot.bot?.idMasked || '已保存'} · 接口：${bot.apiBaseUrl || '默认'}`),
+      `API Key：${bot.bot?.idMasked || '已保存'}`),
     h('div', { style: styles.muted },
       `私聊白名单：${bot.allowedUsers.length ? bot.allowedUsers.join(', ') : '不限'} · 群策略：${bot.groupPolicy}` +
       ` · 群里需 @：${bot.requireMention ? '是' : '否'}`),
@@ -138,7 +138,6 @@ function AccountCard({ bot, busy, onReconnect, onDelete }) {
 function AddAccountForm({ busy, onCancel, onSubmit }) {
   const [botId, setBotId] = React.useState('default');
   const [apiKey, setApiKey] = React.useState('');
-  const [apiBaseUrl, setApiBaseUrl] = React.useState('');
   const [allowedUsers, setAllowedUsers] = React.useState('');
   const [groupPolicy, setGroupPolicy] = React.useState('open');
   const [requireMention, setRequireMention] = React.useState(false);
@@ -150,7 +149,6 @@ function AddAccountForm({ busy, onCancel, onSubmit }) {
     const payload = {
       botId: botId.trim() || 'default',
       apiKey: apiKey.trim(),
-      apiBaseUrl: apiBaseUrl.trim() || undefined,
       allowedUsers: allowedUsers.split(',').map((s) => s.trim()).filter(Boolean),
       groups: groups.split(',').map((s) => s.trim()).filter(Boolean),
       groupPolicy,
@@ -171,11 +169,6 @@ function AddAccountForm({ busy, onCancel, onSubmit }) {
         h('input', {
           style: styles.input, value: apiKey, onChange: (e) => setApiKey(e.target.value),
           type: 'password', placeholder: '必填', disabled: busy, required: true,
-        })),
-      h('label', { style: styles.field }, '接口地址（可选）',
-        h('input', {
-          style: styles.input, value: apiBaseUrl, onChange: (e) => setApiBaseUrl(e.target.value),
-          placeholder: 'https://api-bot.aibotk.com', disabled: busy,
         })),
       h('label', { style: styles.field }, '私聊白名单（逗号分隔，* 表示全部）',
         h('input', {
