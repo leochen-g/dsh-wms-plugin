@@ -1,6 +1,9 @@
 {
   "format": 1,
-  "title": { "en": "dsh-wms-plugin", "zh": "微秘书插件" },
+  "title": {
+    "en": "dsh-wms-plugin",
+    "zh": "微秘书插件"
+  },
   "description": {
     "en": "Connect WMS Chat (微秘书) private and group chats to DeepSeek Harness.",
     "zh": "把微秘书（WMS Chat）接入 DeepSeek Harness，让微信私聊和群聊直接和 DSH 对话。"
@@ -8,7 +11,10 @@
   "plugins": [
     {
       "name": "dsh-wms-plugin",
-      "title": { "en": "WMS Chat (微秘书)", "zh": "微秘书" },
+      "title": {
+        "en": "WMS Chat (微秘书)",
+        "zh": "微秘书"
+      },
       "description": {
         "en": "Connect WMS Chat (微秘书) private and group chats to DeepSeek Harness.",
         "zh": "把微秘书（WMS Chat）接入 DeepSeek Harness，支持微信私聊、群聊、图片文件消息和多账号。"
@@ -16,17 +22,21 @@
       "icon": "docs/icon.svg",
       "author": "leochen-g",
       "homepage": "https://github.com/leochen-g/dsh-wms-plugin#readme",
-      "repository": { "url": "https://github.com/leochen-g/dsh-wms-plugin" },
+      "repository": {
+        "url": "https://github.com/leochen-g/dsh-wms-plugin"
+      },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1798594643,
+          "publishTimestamp": 1798596940,
           "source": {
             "type": "git",
             "url": "https://github.com/leochen-g/dsh-wms-plugin",
-            "commit": "1d932a50601801fc0fc184524c5dc02bbc1473b5"
+            "commit": "7e4423addd77deb75627068d7382670c8ac253e2"
           },
-          "engines": { "dsh": ">=0.2.0-rc.2" }
+          "engines": {
+            "dsh": ">=0.2.0-rc.2"
+          }
         }
       ]
     }
