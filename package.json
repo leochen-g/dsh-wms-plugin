@@ -1,0 +1,62 @@
+{
+  "name": "dsh-wms-agent",
+  "version": "0.1.0",
+  "description": "把微秘书（WMS Chat）接入 DeepSeek Harness。WMS Chat channel plugin for DeepSeek Harness (DSH).",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "wms",
+    "wms-chat",
+    "wechat",
+    "微秘书"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./plugin-src/host/index.mjs",
+  "exports": {
+    ".": "./plugin-src/host/index.mjs",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "lib",
+    "plugin-src",
+    "src",
+    "README.md",
+    "LICENSE",
+    "LICENSE.dsh-im"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "profiles": [
+        "web"
+      ]
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build:client": "node plugin-src/client/build.mjs"
+  },
+  "engines": {
+    "node": ">=22.19"
+  },
+  "dependencies": {
+    "mqtt": "^5.18.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.9"
+  }
+}

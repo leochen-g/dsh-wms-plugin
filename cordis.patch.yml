@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-wms-agent
+      name: 'dsh-wms-agent'
